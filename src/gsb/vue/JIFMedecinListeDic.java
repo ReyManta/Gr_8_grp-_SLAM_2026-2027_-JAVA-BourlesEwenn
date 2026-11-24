@@ -1,30 +1,22 @@
 
 package gsb.vue;
 
-import gsb.modele.Medecin;
-import gsb.modele.dao.MedecinDao;
-import gsb.service.MedecinService;
-
-import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Map.Entry;
 
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.event.ListSelectionListener;
+
+import gsb.modele.Medecin;
+import gsb.modele.dao.MedecinDao;
 
 /**
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :

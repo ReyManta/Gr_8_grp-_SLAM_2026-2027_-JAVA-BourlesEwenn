@@ -57,4 +57,25 @@ public class MedicamentDao {
 		return diccoDesMedicament;
 	}
 
+	public static int ajouter(Medicament unMedicament){
+		String req = "insert into MEDICAMENT values ('"
+				+ echapper(unMedicament.getDepotLegal()) + "', '"
+				+ echapper(unMedicament.getNomCommercial()) + "', '"
+				+ echapper(unMedicament.getCompo()) + "', '"
+				+ echapper(unMedicament.getEffets()) + "', '"
+				+ echapper(unMedicament.getContreIndic()) + "', "
+				+ unMedicament.getPrixEchantillon() + ", '"
+				+ echapper(unMedicament.getCode()) + "', '"
+				+ echapper(unMedicament.getLibelle()) + "')";
+		int resultat = ConnexionMySql.execReqMaj(req);
+		ConnexionMySql.fermerConnexionBd();
+		return resultat;
+	}
+	
+	private static String echapper(String texte){
+		if (texte == null) return "";
+		return texte.replace("'", "''");
+	}
+
 }
+

@@ -1,11 +1,10 @@
 
 package gsb.tests;
 
+import java.util.HashMap;
+
 import gsb.modele.Medecin;
 import gsb.modele.dao.MedecinDao;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :

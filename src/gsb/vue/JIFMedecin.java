@@ -1,16 +1,15 @@
 
 package gsb.vue;
 
-import gsb.modele.Medecin;
-
 import java.awt.Container;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
+import gsb.modele.Medecin;
 
 /**
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :

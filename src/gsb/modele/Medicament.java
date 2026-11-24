@@ -19,6 +19,7 @@ public class Medicament {
 		this.compo = compo;
 		this.effets = effets;
 		this.contreIndic = contreIndic;
+		this.prixEchantillon = prixEchantillon;
 		this.code = code;
 		this.libelle = libelle;
 	}
