@@ -26,6 +26,7 @@ public class Visiteur {
 		this.mdp = mdp;
 		this.adresse = adresse;
 		this.uneLocalite = uneLocalite;
+		this.telephone = telephone;
 		this.dateEntree = dateEntree;
 		this.prime = prime;
 		this.codeUnite = codeUnite;

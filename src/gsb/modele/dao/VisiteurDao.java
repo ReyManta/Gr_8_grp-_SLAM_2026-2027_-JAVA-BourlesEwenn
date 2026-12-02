@@ -63,4 +63,28 @@ public class VisiteurDao {
 		return diccoDesVisiteurs;
 	}
 
+	public static int ajouter(Visiteur unVisiteur){
+		String req = "insert into VISITEUR values ('"
+				+ echapper(unVisiteur.getMatricule()) + "', '"
+				+ echapper(unVisiteur.getNom()) + "', '"
+				+ echapper(unVisiteur.getPrenom()) + "', '"
+				+ echapper(unVisiteur.getLogin()) + "', '"
+				+ echapper(unVisiteur.getMdp()) + "', '"
+				+ echapper(unVisiteur.getAdresse()) + "', '"
+				+ echapper(unVisiteur.getUneLocalite().getCodePostal()) + "', '"
+				+ echapper(unVisiteur.getTelephone()) + "', '"
+				+ unVisiteur.getDateEntree() + "', "
+				+ unVisiteur.getPrime() + ", '"
+				+ echapper(unVisiteur.getCodeUnite()) + "', '"
+				+ echapper(unVisiteur.getNomUnite()) + "')";
+		int resultat = ConnexionMySql.execReqMaj(req);
+		ConnexionMySql.fermerConnexionBd();
+		return resultat;
+	}
+
+	private static String echapper(String texte){
+		if (texte == null) return "";
+		return texte.replace("'", "''");
+	}
+
 }

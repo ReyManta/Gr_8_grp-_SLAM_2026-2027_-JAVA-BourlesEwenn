@@ -28,4 +28,13 @@ public class LocaliteDao {
 		return uneLocalite;
 	}
 
+	public static int ajouter(Localite uneLocalite){
+		String req = "insert into LOCALITE values ('"
+				+ uneLocalite.getCodePostal().replace("'", "''") + "', '"
+				+ uneLocalite.getVille().replace("'", "''") + "')";
+		int resultat = ConnexionMySql.execReqMaj(req);
+		ConnexionMySql.fermerConnexionBd();
+		return resultat;
+	}
+
 }

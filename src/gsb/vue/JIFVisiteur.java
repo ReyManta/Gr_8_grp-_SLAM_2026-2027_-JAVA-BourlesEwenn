@@ -53,7 +53,7 @@ public class JIFVisiteur extends JInternalFrame  {
     public JIFVisiteur() {
     	p = new JPanel();  // panneau principal de la fenetre
         pBoutons = new JPanel();    // panneau supportant les boutons
-        pTexte = new JPanel(new GridLayout(9,2));
+        pTexte = new JPanel(new GridLayout(0,2));
     	
          JLmatricule = new JLabel("Code");
          JLnom = new JLabel("Nom");
