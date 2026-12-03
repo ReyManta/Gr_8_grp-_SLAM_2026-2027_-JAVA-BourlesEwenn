@@ -90,6 +90,9 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		JMenuItem mF2 = new JMenuItem("Ajout Visiteur");
 		mF2.addActionListener(this);
 		mVisiteurs.add(mF2);
+		JMenuItem mF3 = new JMenuItem("Fiche Visiteur");
+		mF3.addActionListener(this);
+		mVisiteurs.add(mF3);
 
 		mbar.add(mMedecins);
 		mbar.add(mMedicaments);
@@ -121,11 +124,17 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 			} else if (ChoixOption.equals("Liste Medicaments")) {
 				ouvrirFenetre(new JIFMedicamentListeCol(this));
 				
+			} else if (ChoixOption.equals("Medicaments par Famille")) {
+				ouvrirFenetre(new JIFMedicamentParFamille());
+
 			} else if (ChoixOption.equals("Liste Visiteur")) {
 				ouvrirFenetre(new JIFVisiteurListeCol(this));
 				
 			} else if (ChoixOption.equals("Ajout Visiteur")) {
 				ouvrirFenetre(new JIFVisiteurAjout());
+				
+			} else if (ChoixOption.equals("Fiche Visiteur")) {
+				ouvrirFenetre(new JIFVisiteurListeDic(this));
 			}
 		}
 

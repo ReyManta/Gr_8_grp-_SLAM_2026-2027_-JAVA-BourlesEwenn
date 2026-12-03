@@ -51,7 +51,7 @@ public class JIFVisiteurListeDic extends JInternalFrame implements ActionListene
 		p = new JPanel(); // panneau principal de la fenetre
 
 		int i=0;
-		String[][] data = new String[nbLignes][4] ;
+		String[][] data = new String[nbLignes][3] ;
 		//for(Visiteur unVisiteur : lesVisiteurs){
 		
 		for (Map.Entry<String,Visiteur> uneEntree : diccoVisiteur.entrySet()){
@@ -60,7 +60,7 @@ public class JIFVisiteurListeDic extends JInternalFrame implements ActionListene
 			data[i][2] = uneEntree.getValue().getPrenom();
 			i++;
 			}
-		String[] columnNames = {"Code", "Nom","Prenom","Ville"};
+		String[] columnNames = {"Code", "Nom","Prenom"};
 		table = new JTable(data, columnNames);
 		table.getSelectionModel().addListSelectionListener(table);
 		
