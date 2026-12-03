@@ -12,44 +12,72 @@ import javax.swing.JTextField;
 import gsb.modele.Visiteur;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Fenêtre interne de base pour afficher les informations d'un visiteur.
+ *
+ * Elle contient les libellés et les zones de texte. Les fenêtres d'ajout et de fiche
+ * en héritent.
  */
 public class JIFVisiteur extends JInternalFrame  {
-	/**
-	 * Commentaire pour <code>serialVersionUID</code>
-	 */
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
+	/** Panneau principal de la fenêtre. */
 	protected JPanel p;  
+	/** Panneau qui contient les libellés et les zones de texte. */
 	protected JPanel pTexte;
+	/** Panneau qui contient les boutons. */
 	protected JPanel pBoutons;
 	
 
+	/** Libellé du champ « matricule ». */
 	protected JLabel JLmatricule;
+	/** Libellé du champ « nom ». */
 	protected JLabel JLnom;
+	/** Libellé du champ « prénom ». */
 	protected JLabel JLprenom;
+	/** Libellé du champ « adresse ». */
 	protected JLabel JLadresse;
+	/** Libellé du champ « code postal ». */
 	protected JLabel JLcp;
+    /** Libellé du champ « ville ». */
     protected JLabel JLville;
+    /** Libellé du champ « téléphone ». */
     protected JLabel JLtelephone;
+    /** Libellé du champ « date d'entrée ». */
     protected JLabel JLdateEntree;
+    /** Libellé du champ « prime ». */
     protected JLabel JLprime;
+    /** Libellé du champ « code unité ». */
     protected JLabel JLcodeUnite;
+    /** Libellé du champ « nom unité ». */
     protected JLabel JLnomUnite;
     ;
     
+	/** Zone de texte du champ « matricule ». */
 	protected JTextField JTmatricule;
+	/** Zone de texte du champ « nom ». */
 	protected JTextField JTnom;
+	/** Zone de texte du champ « prénom ». */
 	protected JTextField JTprenom;
+	/** Zone de texte du champ « adresse ». */
 	protected JTextField JTadresse;
+	/** Zone de texte du champ « code postal ». */
 	protected JTextField JTcp;
+    /** Zone de texte du champ « ville ». */
     protected JTextField JTville;
+    /** Zone de texte du champ « téléphone ». */
     protected JTextField JTtelephone;
+    /** Zone de texte du champ « date d'entrée ». */
     protected JTextField JTdateEntree;
+    /** Zone de texte du champ « prime ». */
     protected JTextField JTprime;
+    /** Zone de texte du champ « code unité ». */
     protected JTextField JTcodeUnite;
+    /** Zone de texte du champ « nom unité ». */
     protected JTextField JTnomUnite;
 	
+    /**
+     * Crée la fenêtre avec ses libellés et ses zones de texte vides.
+     */
     public JIFVisiteur() {
     	p = new JPanel();  // panneau principal de la fenetre
         pBoutons = new JPanel();    // panneau supportant les boutons
@@ -112,6 +140,13 @@ public class JIFVisiteur extends JInternalFrame  {
 
 	}
     
+    /**
+     * Remplit les zones de texte avec les informations d'un visiteur.
+     *
+     * Le code postal et la ville ne sont pas remplis par cette méthode.
+     *
+     * @param unVisiteur visiteur à afficher
+     */
     public void remplirText(Visiteur unVisiteur) 	
     {  // methode qui permet de remplir les zones de texte a partir des valeurs passees en parametres
         JTmatricule.setText(unVisiteur.getMatricule());        
@@ -125,6 +160,9 @@ public class JIFVisiteur extends JInternalFrame  {
         JTnomUnite.setText(unVisiteur.getNomUnite());
      }
      
+      /**
+       * Vide toutes les zones de texte.
+       */
       public void viderText() 	
     {  // methode qui permet de vider les zones de texte 
         JTmatricule.setText("");        

@@ -4,11 +4,15 @@ package gsb.tests;
 import gsb.vue.MenuPrincipal;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Point d'entrée de l'application GSB.
  */
 public class Application {
 
+	/**
+	 * Lance l'application en ouvrant la fenêtre principale.
+	 *
+	 * @param args arguments de la ligne de commande (non utilisés)
+	 */
 	public static void main(String[] args) {
 		MenuPrincipal application;
 		application = new MenuPrincipal();// TODO Raccord de methode auto-genere

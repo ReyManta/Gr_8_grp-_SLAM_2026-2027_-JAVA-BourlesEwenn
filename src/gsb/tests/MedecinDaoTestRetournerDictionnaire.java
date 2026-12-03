@@ -7,13 +7,14 @@ import gsb.modele.Medecin;
 import gsb.modele.dao.MedecinDao;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Test de {@link gsb.modele.dao.MedecinDao#retournerDictionnaireDesMedecins()}.
  */
 public class MedecinDaoTestRetournerDictionnaire {
 
 	/**
-	 * @param args
+	 * Charge le dictionnaire des médecins et affiche le nom du médecin m002.
+	 *
+	 * @param args arguments de la ligne de commande (non utilisés)
 	 */
 	public static void main(String[] args) {
 		

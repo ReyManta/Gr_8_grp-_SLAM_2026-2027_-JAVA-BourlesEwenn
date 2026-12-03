@@ -7,8 +7,17 @@ import java.util.HashMap;
 
 import gsb.modele.Medicament;
 
+/**
+ * Accès à la table {@code MEDICAMENT} de la base de données (DAO = Data Access Object).
+ */
 public class MedicamentDao {
 
+	/**
+	 * Recherche un médicament à partir de son dépôt légal.
+	 *
+	 * @param codeMedicament dépôt légal du médicament
+	 * @return le médicament trouvé, ou {@code null} s'il n'existe pas
+	 */
 	public static Medicament rechercher(String codeMedicament){
 		Medicament unMedicament=null;
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select * from MEDICAMENT where MED_DEPOTLEGAL ='"+codeMedicament+"'");
@@ -25,6 +34,11 @@ public class MedicamentDao {
 		return unMedicament;
 	}
 	
+	/**
+	 * Retourne tous les médicaments de la base de données.
+	 *
+	 * @return la liste des médicaments
+	 */
 	public static ArrayList<Medicament> retournerCollectionDesMedicaments(){
 		ArrayList<Medicament> collectionDesMedicament = new ArrayList<Medicament>();
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select MED_DEPOTLEGAL from MEDICAMENT");
@@ -41,6 +55,11 @@ public class MedicamentDao {
 		return collectionDesMedicament;
 	}
 	
+	/**
+	 * Retourne tous les médicaments de la base de données sous forme de dictionnaire.
+	 *
+	 * @return un dictionnaire dont la clé est le dépôt légal et la valeur le médicament
+	 */
 	public static HashMap<String,Medicament> retournerDictionnaireDesMedicament(){
 		HashMap<String, Medicament> diccoDesMedicament = new HashMap<String, Medicament>();
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select MED_DEPOTLEGAL from MEDICAMENT");
@@ -57,6 +76,12 @@ public class MedicamentDao {
 		return diccoDesMedicament;
 	}
 
+	/**
+	 * Ajoute un médicament dans la base de données.
+	 *
+	 * @param unMedicament médicament à ajouter
+	 * @return 1 si l'ajout a réussi, 0 sinon
+	 */
 	public static int ajouter(Medicament unMedicament){
 		String req = "insert into MEDICAMENT values ('"
 				+ echapper(unMedicament.getDepotLegal()) + "', '"
@@ -72,6 +97,12 @@ public class MedicamentDao {
 		return resultat;
 	}
 	
+	/**
+	 * Prépare un texte pour une requête SQL : les apostrophes sont doublées.
+	 *
+	 * @param texte texte à préparer (peut être {@code null})
+	 * @return le texte préparé, ou une chaîne vide si le texte est {@code null}
+	 */
 	private static String echapper(String texte){
 		if (texte == null) return "";
 		return texte.replace("'", "''");

@@ -5,11 +5,18 @@ import gsb.modele.Medecin;
 import gsb.modele.dao.MedecinDao;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Couche service pour les médecins : vérifie les données avant d'appeler le DAO.
  */
 public class MedecinService {
 	
+	/**
+	 * Recherche un médecin à partir de son code.
+	 *
+	 * Si le code est {@code null}, un message d'erreur est affiché dans la console.
+	 *
+	 * @param unCodeMedecin code du médecin
+	 * @return le médecin trouvé, ou {@code null}
+	 */
 	public static Medecin rechercherMedecin(String unCodeMedecin){
 		Medecin unMedecin = null;
 		try{

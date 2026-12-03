@@ -14,15 +14,31 @@ import gsb.modele.Visiteur;
 import gsb.service.VisiteurService;
 import gsb.utils.ValidationUtils;
 
+/**
+ * Fenêtre d'ajout d'un visiteur.
+ *
+ * La saisie de la date et de la prime est vérifiée ici ; les autres vérifications
+ * (mot de passe, code postal, téléphone, matricule) sont faites par {@link gsb.service.VisiteurService}.
+ */
 public class JIFVisiteurAjout extends JIFVisiteur implements ActionListener {
 
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
+	/** Bouton qui enregistre le visiteur. */
 	private JButton ajouter;
+	/** Libellé du champ « Login ». */
 	private JLabel JLlogin;
+	/** Libellé du champ « Mot de passe ». */
 	private JLabel JLmdp;
+	/** Zone de texte du login. */
 	private javax.swing.JTextField JTlogin;
+	/** Zone du mot de passe (les caractères saisis sont masqués). */
 	private JPasswordField JPmdp;
 
+	/**
+	 * Crée la fenêtre d'ajout : ajoute les champs login et mot de passe au formulaire
+	 * ainsi que le bouton AJOUTER.
+	 */
 	public JIFVisiteurAjout() {
 		super();
 		setTitle("Ajout d'un visiteur");
@@ -43,6 +59,9 @@ public class JIFVisiteurAjout extends JIFVisiteur implements ActionListener {
 		ajouter.addActionListener(this);
 	}
 
+	/**
+	 * Vide toutes les zones de texte, y compris le login et le mot de passe.
+	 */
 	@Override
 	public void viderText() {
 		super.viderText();
@@ -50,6 +69,12 @@ public class JIFVisiteurAjout extends JIFVisiteur implements ActionListener {
 		JPmdp.setText("");
 	}
 
+	/**
+	 * Gère le clic sur AJOUTER : lit les champs, vérifie la date et la prime, puis demande
+	 * au service d'ajouter le visiteur. Un message indique le résultat.
+	 *
+	 * @param evt événement déclenché par le bouton
+	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		if (evt.getSource() != ajouter) {
@@ -108,6 +133,11 @@ public class JIFVisiteurAjout extends JIFVisiteur implements ActionListener {
 		}
 	}
 
+	/**
+	 * Affiche un message d'avertissement.
+	 *
+	 * @param message texte du message à afficher
+	 */
 	private void erreur(String message) {
 		JOptionPane.showMessageDialog(this, message, "Ajout impossible", JOptionPane.WARNING_MESSAGE);
 	}

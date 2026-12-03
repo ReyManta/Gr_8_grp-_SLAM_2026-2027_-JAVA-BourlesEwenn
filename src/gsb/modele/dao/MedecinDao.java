@@ -12,11 +12,16 @@ import java.util.HashMap;
 
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Accès à la table {@code MEDECIN} de la base de données (DAO = Data Access Object).
  */
 public class MedecinDao {
 	
+	/**
+	 * Recherche un médecin à partir de son code. La localité du médecin est aussi chargée.
+	 *
+	 * @param codeMedecin code du médecin
+	 * @return le médecin trouvé, ou {@code null} s'il n'existe pas
+	 */
 	public static Medecin rechercher(String codeMedecin){
 		Medecin unMedecin=null;
 		Localite uneLocalite= null;
@@ -35,6 +40,11 @@ public class MedecinDao {
 		return unMedecin;
 	}
 	
+	/**
+	 * Retourne tous les médecins de la base de données.
+	 *
+	 * @return la liste des médecins
+	 */
 	public static ArrayList<Medecin> retournerCollectionDesMedecins(){
 		ArrayList<Medecin> collectionDesMedecins = new ArrayList<Medecin>();
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select CODEMED from MEDECIN");
@@ -51,6 +61,11 @@ public class MedecinDao {
 		return collectionDesMedecins;
 	}
 	
+	/**
+	 * Retourne tous les médecins de la base de données sous forme de dictionnaire.
+	 *
+	 * @return un dictionnaire dont la clé est le code du médecin et la valeur le médecin
+	 */
 	public static HashMap<String,Medecin> retournerDictionnaireDesMedecins(){
 		HashMap<String, Medecin> diccoDesMedecins = new HashMap<String, Medecin>();
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select CODEMED from MEDECIN");

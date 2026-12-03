@@ -5,13 +5,14 @@ import gsb.modele.Medecin;
 import gsb.service.MedecinService;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Test de {@link gsb.service.MedecinService}.
  */
 public class MedecinServiceTest {
 
 	/**
-	 * @param args
+	 * Recherche le médecin m002 et affiche toutes ses informations dans la console.
+	 *
+	 * @param args arguments de la ligne de commande (non utilisés)
 	 */
 	public static void main(String[] args) {
 		Medecin unMedecin = MedecinService.rechercherMedecin("m002");

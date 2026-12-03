@@ -15,28 +15,35 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Fenêtre principale de l'application GSB.
+ *
+ * Elle contient la barre de menus (Médecins, Médicaments, Visites, Visiteur). Chaque
+ * choix de menu ouvre une fenêtre interne dans le bureau.
  */
 public class MenuPrincipal extends JFrame implements ActionListener {
 
-	/**
-	 * Commentaire pour <code>serialVersionUID</code>
-	 */
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 2591453837113855452L;
 
+	/** Fenêtre interne actuellement affichée (une seule à la fois). */
 	protected JInternalFrame myJInternalFrame;
+	/** Bureau qui contient les fenêtres internes. */
 	protected JDesktopPane desktopPane;
+	/** Barre de menus. */
 	protected JMenuBar mbar;
+	/** Menu « Medecins ». */
 	protected JMenu mMedecins;
+	/** Menu « Medicaments ». */
 	protected JMenu mMedicaments;
+	/** Menu « Visiteur ». */
 	protected JMenu mVisiteurs;
 	
 
+	/** Menu « Visites ». */
 	JMenu mVisites;
 
 	/**
-	 * 
+	 * Crée la fenêtre principale, la barre de menus et ses choix, puis affiche la fenêtre.
 	 */
 	public MenuPrincipal() {
 
@@ -103,6 +110,11 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	}
 
+	/**
+	 * Gère les choix de menu : ouvre la fenêtre qui correspond au choix de l'utilisateur.
+	 *
+	 * @param evt événement déclenché par le choix de menu
+	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		// TODO Raccord de methode auto-genere
@@ -141,6 +153,11 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 
 	}
 
+	/**
+	 * Affiche une fenêtre interne dans le bureau. La fenêtre affichée avant est fermée.
+	 *
+	 * @param uneFenetre fenêtre interne à afficher
+	 */
 	public void ouvrirFenetre(JInternalFrame uneFenetre) {
 		myJInternalFrame.dispose(); // si une fenetre etait deja affichee, elle
 									// est liberee

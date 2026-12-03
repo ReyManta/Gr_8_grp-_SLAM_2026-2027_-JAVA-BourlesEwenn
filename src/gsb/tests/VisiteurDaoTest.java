@@ -5,10 +5,15 @@ import java.util.HashMap;
 import gsb.modele.Visiteur;
 import gsb.modele.dao.VisiteurDao;
 
+/**
+ * Test de {@link gsb.modele.dao.VisiteurDao}.
+ */
 public class VisiteurDaoTest {
 
 	/**
-	 * @param args
+	 * Charge le dictionnaire des visiteurs et affiche le nom du visiteur a131.
+	 *
+	 * @param args arguments de la ligne de commande (non utilisés)
 	 */
 	public static void main(String[] args) {
 		

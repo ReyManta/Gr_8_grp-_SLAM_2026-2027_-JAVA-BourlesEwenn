@@ -9,11 +9,22 @@ import javax.swing.JOptionPane;
 import gsb.modele.Medicament;
 import gsb.modele.dao.MedicamentDao;
 
+/**
+ * Fenêtre d'ajout d'un médicament.
+ *
+ * Le dépôt légal et le nom commercial sont obligatoires, et le dépôt légal ne doit pas
+ * exister déjà. Le formulaire n'a pas de champ prix : le prix de l'échantillon est mis à 0.
+ */
 public class JIFMedicamentAjout extends JIFMedicament implements ActionListener {
 
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
+	/** Bouton qui enregistre le médicament. */
 	private JButton ajouter;
 
+	/**
+	 * Crée la fenêtre d'ajout avec son bouton AJOUTER.
+	 */
 	public JIFMedicamentAjout() {
 		super();
 		setTitle("Ajout d'un médicament");
@@ -24,6 +35,11 @@ public class JIFMedicamentAjout extends JIFMedicament implements ActionListener 
 		ajouter.addActionListener(this);
 	}
 
+	/**
+	 * Gère le clic sur AJOUTER : vérifie la saisie puis ajoute le médicament dans la base.
+	 *
+	 * @param evt événement déclenché par le bouton
+	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		if (evt.getSource() != ajouter) {

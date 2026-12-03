@@ -19,23 +19,36 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Fenêtre qui affiche la liste des médecins dans un tableau (données lues dans une liste).
+ * On tape le code d'un élément puis on clique sur le bouton pour ouvrir sa fiche.
  */
 public class JIFMedecinListeCol extends JInternalFrame implements ActionListener {
 
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
 
+	/** Liste des médecins, lue dans la base de données. */
 	private ArrayList<Medecin> lesMedecins;
 
 
+	/** Panneau principal de la fenêtre. */
 	protected JPanel p;
+	/** Barre de défilement qui entoure le tableau. */
 	protected JScrollPane scrollPane;
+	/** Panneau qui contient la zone de saisie et le bouton. */
 	protected JPanel pSaisie;
+	/** Zone de saisie du code de l'élément dont on veut voir la fiche. */
 	protected JTextField JTcodeMedecin;
+	/** Bouton qui ouvre la fiche de l'élément saisi. */
 	protected JButton JBafficherFiche;
+	/** Fenêtre principale, utilisée pour ouvrir la fiche. */
 	protected MenuPrincipal fenetreContainer;
 
+	/**
+	 * Crée la fenêtre, lit les médecins dans la base et remplit le tableau.
+	 *
+	 * @param uneFenetreContainer fenêtre principale de l'application
+	 */
 	public JIFMedecinListeCol(MenuPrincipal uneFenetreContainer) {
 
 		fenetreContainer = uneFenetreContainer;
@@ -80,8 +93,11 @@ public class JIFMedecinListeCol extends JInternalFrame implements ActionListener
 		contentPane.add(p);
 	}
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+	/**
+	 * Gère les actions de l'utilisateur : un clic sur le bouton ouvre la fiche
+	 * de l'élément dont le code est saisi (rien ne se passe si le code n'existe pas).
+	 *
+	 * @param arg0 événement déclenché par le bouton
 	 */
 	@Override
 	public void actionPerformed(ActionEvent arg0) {

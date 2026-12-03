@@ -4,13 +4,14 @@ import gsb.modele.Visiteur;
 import gsb.service.VisiteurService;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Test de {@link gsb.service.VisiteurService}.
  */
 public class VisiteurServiceTest {
 
 	/**
-	 * @param args
+	 * Recherche le visiteur a131 et affiche toutes ses informations dans la console.
+	 *
+	 * @param args arguments de la ligne de commande (non utilisés)
 	 */
 	public static void main(String[] args) {
 		Visiteur unVisiteur = VisiteurService.rechercherVisiteur("a131");

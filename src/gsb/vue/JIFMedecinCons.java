@@ -13,22 +13,29 @@ import javax.swing.event.InternalFrameAdapter;
 import javax.swing.event.InternalFrameEvent;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Fenêtre de consultation des médecins : on les parcourt un par un avec les boutons
+ * Premier, Suivant, Précédent et Dernier.
  */
 public class JIFMedecinCons extends JIFMedecin  implements ActionListener {
 	
-	/**
-	 * Commentaire pour <code>serialVersionUID</code>
-	 */
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
+	/** Bouton qui affiche le premier élément de la liste. */
 	private JButton premier;
+    /** Bouton qui affiche l'élément suivant. */
     private JButton suivant;
+    /** Bouton qui affiche l'élément précédent. */
     private JButton precedent; 
+    /** Bouton qui affiche le dernier élément de la liste. */
     private JButton dernier; 
+    /** Liste de tous les médecins, lue dans la base de données. */
     private ArrayList<Medecin> lesMedecins;
+	/** Position (à partir de 0) de l'élément affiché dans la liste. */
 	private int indiceEnCours;
         
+    /**
+     * Crée la fenêtre, lit les médecins dans la base et affiche le premier.
+     */
     public JIFMedecinCons() {
         super();
         premier = new JButton("Premier");
@@ -64,6 +71,11 @@ public class JIFMedecinCons extends JIFMedecin  implements ActionListener {
         });
     }
 	
+    /**
+     * Gère les clics sur les boutons de navigation et affiche l'élément demandé.
+     *
+     * @param evt événement déclenché par le clic sur un bouton
+     */
     public void actionPerformed(ActionEvent evt) { 
 		Object source = evt.getSource();
    		if (source == premier){

@@ -12,28 +12,39 @@ import javax.swing.JTextField;
 import gsb.modele.Medicament;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Fenêtre interne de base pour afficher les informations d'un médicament.
+ *
+ * Elle contient les libellés et les zones de texte. Les fenêtres de consultation,
+ * d'ajout et de fiche en héritent et ajoutent leurs propres boutons.
  */
 public class JIFMedicament extends JInternalFrame  {
-	/**
-	 * Commentaire pour <code>serialVersionUID</code>
-	 */
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
+	/** Panneau principal de la fenêtre. */
 	protected JPanel p;  
+	/** Panneau qui contient les libellés et les zones de texte. */
 	protected JPanel pTexte;
+	/** Panneau qui contient les boutons. */
 	protected JPanel pBoutons;
 	
 
+	/** Libellé du champ « dépôt légal ». */
 	protected JLabel JLdepot;
+	/** Libellé du champ « nom commercial ». */
 	protected JLabel JLnomCom;
+	/** Libellé du champ « composition ». */
 	protected JLabel JLcompo;
+	/** Libellé du champ « effets ». */
 	protected JLabel JLeffets;
+	/** Libellé du champ « contre-indications ». */
 	protected JLabel JLcontreIndic;
+    /** Libellé du champ « code famille ». */
     protected JLabel JLcodeFam;
+    /** Libellé du champ « libellé famille ». */
     protected JLabel JLlibFam;
     ;
     
+    /**Zones de textes.	*/
 	protected JTextField JTdepot;
 	protected JTextField JTnomCom;
 	protected JTextField JTcompo;
@@ -42,6 +53,9 @@ public class JIFMedicament extends JInternalFrame  {
     protected JTextField JTcodeFam;
     protected JTextField JTlibFam;
 	
+    /**
+     * Crée la fenêtre avec ses libellés et ses zones de texte vides.
+     */
     public JIFMedicament() {
     	p = new JPanel();  // panneau principal de la fenetre
         pBoutons = new JPanel();    // panneau supportant les boutons
@@ -89,6 +103,11 @@ public class JIFMedicament extends JInternalFrame  {
 
 	}
     
+    /**
+     * Remplit les zones de texte avec les informations d'un médicament.
+     *
+     * @param unMedicament médicament à afficher
+     */
     public void remplirText(Medicament unMedicament) 	
     {  // methode qui permet de remplir les zones de texte a partir des valeurs passees en parametres
         JTdepot.setText(unMedicament.getDepotLegal());        
@@ -100,6 +119,9 @@ public class JIFMedicament extends JInternalFrame  {
         JTlibFam.setText(unMedicament.getLibelle());
      }
      
+      /**
+       * Vide toutes les zones de texte.
+       */
       public void viderText() 	
     {  // methode qui permet de vider les zones de texte 
         JTdepot.setText("");        

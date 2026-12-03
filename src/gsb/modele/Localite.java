@@ -2,40 +2,54 @@
 package gsb.modele;
 
 /**
- * TODO Pour changer le modèele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Localité : un code postal et le nom de la ville qui lui correspond.
+ *
+ * Classe du modèle : elle ne contient que des données (attributs, constructeur,
+ * accesseurs et modificateurs).
  */
 public class Localite {
+	/** Code postal de la localité (5 chiffres). */
 	protected String codePostal;
+	/** Nom de la ville. */
 	protected String ville;
 	/**
-	 * @param codePostal
-	 * @param ville
+	 * Crée une localité.
+	 *
+	 * @param codePostal le code postal
+	 * @param ville la ville
 	 */
 	public Localite(String codePostal, String ville) {
 		this.codePostal = codePostal;
 		this.ville = ville;
 	}
 	/**
-	 * @return Renvoie codePostal.
+	 * Renvoie le code postal.
+	 *
+	 * @return le code postal
 	 */
 	public String getCodePostal() {
 		return codePostal;
 	}
 	/**
-	 * @param codePostal codePostal à définir.
+	 * Modifie le code postal.
+	 *
+	 * @param codePostal le code postal à enregistrer
 	 */
 	public void setCodePostal(String codePostal) {
 		this.codePostal = codePostal;
 	}
 	/**
-	 * @return Renvoie ville.
+	 * Renvoie la ville.
+	 *
+	 * @return la ville
 	 */
 	public String getVille() {
 		return ville;
 	}
 	/**
-	 * @param ville ville à définir.
+	 * Modifie la ville.
+	 *
+	 * @param ville la ville à enregistrer
 	 */
 	public void setVille(String ville) {
 		this.ville = ville;

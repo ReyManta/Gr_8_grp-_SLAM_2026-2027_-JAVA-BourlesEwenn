@@ -6,13 +6,18 @@ package gsb.vue;
 import gsb.modele.Medicament;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Fenêtre qui affiche la fiche de un médicament (lecture seule, sans bouton).
  */
 public class JIFMedicamentFiche extends JIFMedicament {
 
+	/** Identifiant de version pour la sérialisation. */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Crée la fiche et la remplit avec les informations de un médicament.
+	 *
+	 * @param unMedicament un médicament à afficher
+	 */
 	public JIFMedicamentFiche(Medicament unMedicament) {
 		super();
 		this.remplirText(unMedicament);

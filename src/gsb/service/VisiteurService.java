@@ -7,11 +7,18 @@ import gsb.modele.dao.VisiteurDao;
 import gsb.utils.ValidationUtils;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Couche service pour les visiteurs : vérifie les données avant d'appeler le DAO.
  */
 public class VisiteurService {
 	
+	/**
+	 * Recherche un visiteur à partir de son matricule.
+	 *
+	 * Si le matricule est {@code null}, un message d'erreur est affiché dans la console.
+	 *
+	 * @param unMatriculeVisiteur matricule du visiteur
+	 * @return le visiteur trouvé, ou {@code null}
+	 */
 	public static Visiteur rechercherVisiteur(String unMatriculeVisiteur){
 		Visiteur unVisiteur = null;
 		try{
@@ -27,9 +34,15 @@ public class VisiteurService {
 	}
 
 	/**
-	 * Ajoute un visiteur apres verification des donnees.
-	 * @return 1 si l'ajout a reussi, 0 sinon
-	 * @throws Exception message d'erreur a afficher a l'utilisateur
+	 * Ajoute un visiteur après avoir vérifié ses données.
+	 *
+	 * Vérifications faites : champs obligatoires, mot de passe d'au moins 8 caractères,
+	 * code postal (5 chiffres), numéro de téléphone, matricule pas encore utilisé.
+	 * Si le code postal n'existe pas encore, la localité est créée (la ville est alors obligatoire).
+	 *
+	 * @param unVisiteur visiteur à ajouter
+	 * @return 1 si l'ajout a réussi, 0 sinon
+	 * @throws Exception message d'erreur à afficher à l'utilisateur si une donnée est incorrecte
 	 */
 	public static int ajouterVisiteur(Visiteur unVisiteur) throws Exception {
 		if (unVisiteur.getMatricule().isEmpty() || unVisiteur.getNom().isEmpty()

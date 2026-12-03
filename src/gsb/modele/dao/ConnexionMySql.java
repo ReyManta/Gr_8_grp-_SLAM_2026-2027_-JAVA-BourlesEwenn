@@ -6,21 +6,27 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Gère la connexion à la base de données MySQL et l'exécution des requêtes SQL.
+ *
+ * Toutes les méthodes sont statiques : il n'est pas nécessaire de créer un objet
+ * {@code ConnexionMySql}. Les autres classes DAO s'en servent pour interroger la base.
  */
 public class ConnexionMySql { // DAO = Data Access Object
 	
+	/** Connexion JDBC en cours (partagée par toutes les méthodes de la classe). */
 	static Connection cnx;
 	
+	/**
+	 * Crée un objet de connexion sans connexion ouverte (la connexion est mise à {@code null}).
+	 */
 	public ConnexionMySql(){
 		cnx = null;
 	}
 	
 	/**
-	 * methode qui permet la connexion a la base de données
-	 * le fait que la methode soit static permet d'eviter d'instancier dans une classe un objet ConnexioMySql
-	 * pour utiliser cette methode ecrire : ConnexionMySql.connecterBd()
+	 * Ouvre la connexion à la base de données GSB avec JDBC.
+	 *
+	 * Si la connexion échoue, un message d'erreur est affiché dans la console.
 	 */
 	public static void connecterBd(){
 		//connexion a la base de donnees a partir de jdbc
@@ -35,9 +41,12 @@ public class ConnexionMySql { // DAO = Data Access Object
 	}
 	
 	/**
-	 * @param laRequete requète SQL de type SELECT
-	 * @return un curseur qui contient les lignes obtenues lors de l'execution de la requete, null sinon
-	 * pour utiliser cette methode ecrire : ConnexionMySql.execReqSelection(uneRequete) ou uneRequete est de type String
+	 * Exécute une requête de sélection (SELECT).
+	 *
+	 * La connexion reste ouverte tant que {@link #fermerConnexionBd()} n'est pas appelée.
+	 *
+	 * @param laRequete requête SQL de type SELECT
+	 * @return le curseur contenant les lignes obtenues, ou {@code null} si la requête a échoué
 	 */
 	public static ResultSet execReqSelection(String laRequete){ 
 		connecterBd();
@@ -51,9 +60,10 @@ public class ConnexionMySql { // DAO = Data Access Object
 	}
 	
 	/**
-	 * @param laRequete requete SQL de type INSERT, UPDATE ou DELETE
-	 * @return 1 si la MAJ s'est bien deroulee, 0 sinon
-	 * pour utiliser cette methode ecrire : ConnexionMySql.execReqMaj(uneRequete) ou uneRequete est de type String
+	 * Exécute une requête de mise à jour (INSERT, UPDATE ou DELETE).
+	 *
+	 * @param laRequete requête SQL de type INSERT, UPDATE ou DELETE
+	 * @return le nombre de lignes modifiées (1 pour un ajout réussi), 0 si la requête a échoué
 	 */
 	public static int execReqMaj(String laRequete){
 		connecterBd();
@@ -69,9 +79,9 @@ public class ConnexionMySql { // DAO = Data Access Object
 	}
 	
 	/**
-	 * attention : tant que la connexion n'est pas fermee, 
-	 * les MAJ ne sont pas effectives, on reste en mode deconnecte
-	 * pour utiliser cette methode ecrire : ConnexionMySql.fermerConnexionBd()
+	 * Ferme la connexion à la base de données.
+	 *
+	 * Tant que la connexion n'est pas fermée, les mises à jour ne sont pas définitives.
 	 */
 	public static void fermerConnexionBd(){
 		try{cnx.close();}

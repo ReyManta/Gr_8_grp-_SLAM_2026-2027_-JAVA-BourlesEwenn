@@ -9,13 +9,14 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Test de la connexion à la base de données.
  */
 public class ConnexionTest {
 
 	/**
-	 * @param args
+	 * Affiche dans la console toutes les localités de la base, pour vérifier que la connexion fonctionne.
+	 *
+	 * @param args arguments de la ligne de commande (non utilisés)
 	 */
 	public static void main(String[] args) {
 		// TODO Raccord de methode auto-genere

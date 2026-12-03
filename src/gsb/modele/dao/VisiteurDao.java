@@ -8,8 +8,17 @@ import java.util.HashMap;
 import gsb.modele.Localite;
 import gsb.modele.Visiteur;
 
+/**
+ * Accès à la table {@code VISITEUR} de la base de données (DAO = Data Access Object).
+ */
 public class VisiteurDao {
 
+	/**
+	 * Recherche un visiteur à partir de son matricule. La localité du visiteur est aussi chargée.
+	 *
+	 * @param matricule matricule du visiteur
+	 * @return le visiteur trouvé, ou {@code null} s'il n'existe pas
+	 */
 	public static Visiteur rechercher(String matricule){
 		Visiteur unVisiteur = null;
 		Localite uneLocalite = null;
@@ -31,6 +40,11 @@ public class VisiteurDao {
 		return unVisiteur;
 	}
 
+	/**
+	 * Retourne tous les visiteurs de la base de données.
+	 *
+	 * @return la liste des visiteurs
+	 */
 	public static ArrayList<Visiteur> retournerCollectionDesVisiteurs(){
 		ArrayList<Visiteur> collectionDesVisiteurs = new ArrayList<Visiteur>();
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR");
@@ -47,6 +61,11 @@ public class VisiteurDao {
 		return collectionDesVisiteurs;
 	}
 
+	/**
+	 * Retourne tous les visiteurs de la base de données sous forme de dictionnaire.
+	 *
+	 * @return un dictionnaire dont la clé est le matricule et la valeur le visiteur
+	 */
 	public static HashMap<String,Visiteur> retournerDictionnaireDesVisiteurs(){
 		HashMap<String, Visiteur> diccoDesVisiteurs = new HashMap<String, Visiteur>();
 		ResultSet reqSelection = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR");
@@ -63,6 +82,12 @@ public class VisiteurDao {
 		return diccoDesVisiteurs;
 	}
 
+	/**
+	 * Ajoute un visiteur dans la base de données.
+	 *
+	 * @param unVisiteur visiteur à ajouter
+	 * @return 1 si l'ajout a réussi, 0 sinon
+	 */
 	public static int ajouter(Visiteur unVisiteur){
 		String req = "insert into VISITEUR values ('"
 				+ echapper(unVisiteur.getMatricule()) + "', '"
@@ -82,6 +107,12 @@ public class VisiteurDao {
 		return resultat;
 	}
 
+	/**
+	 * Prépare un texte pour une requête SQL : les apostrophes sont doublées.
+	 *
+	 * @param texte texte à préparer (peut être {@code null})
+	 * @return le texte préparé, ou une chaîne vide si le texte est {@code null}
+	 */
 	private static String echapper(String texte){
 		if (texte == null) return "";
 		return texte.replace("'", "''");
